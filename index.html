@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《数据挖掘》双语 高频词汇</title>
+    <style>
+        /* 全局主题变量 */
+        :root {
+            --primary-bg: #f4f7f9;        /* 整体极浅灰蓝背景 */
+            --header-bg: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); /* 头部渐变 */
+            --card-bg: #ffffff;           /* 卡片纯白背景 */
+            --text-main: #334155;         /* 主要文字颜色 */
+            --text-muted: #64748b;        /* 次要文字颜色 */
+            --accent-color: #2563eb;      /* 高亮主题蓝 */
+            --item-bg: #f8fafc;           /* 词条背景色 */
+            --border-color: #e2e8f0;      /* 边框色 */
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08);
+            --shadow-hover: 0 10px 15px -3px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* 顶部 Header */
+        header {
+            background: var(--header-bg);
+            color: #fff;
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6, #2563eb);
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        header p {
+            font-size: 1.15rem;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+
+        /* 页面主体布局 */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            gap: 30px;
+        }
+
+        /* 左侧导航栏 */
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            padding: 25px 20px;
+            align-self: flex-start;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 20px;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar h3::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background-color: var(--accent-color);
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--text-muted);
+            display: block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .sidebar a:hover {
+            background-color: #eff6ff;
+            color: var(--accent-color);
+            transform: translateX(6px);
+        }
+
+        /* 右侧主要内容区 */
+        .content {
+            flex-grow: 1;
+            min-width: 0; /* 防止子元素溢出 */
+        }
+
+        .chapter-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            margin-bottom: 30px;
+            scroll-margin-top: 20px;
+            transition: var(--transition);
+        }
+
+        .chapter-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .chapter-card h2 {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* 小节标题 */
+        .chapter-card h3 {
+            color: var(--text-main);
+            background-color: #f1f5f9;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            margin: 25px 0 15px 0;
+            border-left: 3px solid #94a3b8;
+        }
+
+        .chapter-card ul {
+            list-style-type: none;
+        }
+
+        /* 独立词汇卡片设计 */
+        .chapter-card li {
+            background-color: var(--item-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-color);
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+            transition: var(--transition);
+        }
+
+        .chapter-card li:hover {
+            background-color: #fff;
+            box-shadow: var(--shadow-sm);
+            transform: translateX(4px);
+            border-color: #cbd5e1;
+        }
+
+        .term {
+            color: #1d4ed8;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-right: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #1e293b;
+            color: #94a3b8;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计：平板与手机端适配 */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+                margin-bottom: 10px;
+            }
+            .sidebar ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .sidebar li {
+                margin: 0;
+                flex: 1 1 calc(33.33% - 10px);
+            }
+            .sidebar a {
+                text-align: center;
+                background-color: #f8fafc;
+                border: 1px solid var(--border-color);
+            }
+            .chapter-card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar li {
+                flex: 1 1 calc(50% - 10px);
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>《数据挖掘（双语）》课程高频词释义汇总</h1>
+    </header>
+
+    <div class="container">
+        <!-- 侧边导航栏 -->
+        <aside class="sidebar">
+            <h3>快速导航</h3>
+            <ul>
+                <li><a href="#ch1">第一章 引言</a></li>
+                <li><a href="#ch2">第二章 相关概念</a></li>
+                <li><a href="#ch3">第三章 数据挖掘技术</a></li>
+                <li><a href="#ch4">第四章 分类</a></li>
+                <li><a href="#ch5">第五章 聚类</a></li>
+                <li><a href="#ch6">第六章 关联规则</a></li>
+                <li><a href="#ch7">第七章 Web挖掘</a></li>
+                <li><a href="#ch8">第八章 空间数据挖掘</a></li>
+                <li><a href="#ch9">第九章 时序数据挖掘</a></li>
+            </ul>
+        </aside>
+
+        <!-- 主要内容区 -->
+        <main class="content">
+
+            <!-- 第一章 -->
+            <section id="ch1" class="chapter-card">
+                <h2>第一章 引言 (Introduction)</h2>
+                <ul>
+                    <li><span class="term">Data Mining (数据挖掘)</span>：从海量数据中寻找隐藏信息和关联模式的过程。</li>
+                    <li><span class="term">KDD (数据库知识发现)</span>：从数据挖掘出有用信息的完整流程。数据挖掘只是 KDD 流程中的一个核心步骤。</li>
+                    <li><span class="term">Classification (分类)</span>：有监督学习，将数据划分到预先定义好的类别中（例：预测是好客户还是坏客户）。</li>
+                    <li><span class="term">Clustering (聚类)</span>：无监督学习，将相似的数据自动分成不同的组（簇），数据没有预先定义的标签。</li>
+                    <li><span class="term">Association Rules (关联规则)</span>：寻找数据项之间频繁共同出现的关联关系（例：购物篮分析中的“买牛奶的人常买面包”）。</li>
+                    <li><span class="term">CRISP-DM</span>：目前业界最通用的数据挖掘标准流程，包含 6 个阶段（业务理解、数据理解、数据准备、建模、评估、部署）。</li>
+                </ul>
+            </section>
+
+            <!-- 第二章 -->
+            <section id="ch2" class="chapter-card">
+                <h2>第二章 相关概念 (Related Concepts)</h2>
+                <ul>
+                    <li><span class="term">OLTP (联机事务处理)</span>：传统的数据库系统，处理精确的日常业务查询，输出结果为数据的子集。</li>
+                    <li><span class="term">Fuzzy Set (模糊集合)</span>：元素的归属不是“非黑即白”，而是以 [0,1] 的概率值（隶属度）表示，用于处理现实中模糊的预测与分类。</li>
+                    <li><span class="term">IR / Information Retrieval (信息检索)</span>：根据相似度（Similarity），从非结构化文本（如网页、文档）中提取所需信息的技术。</li>
+                    <li><span class="term">Precision & Recall (精确率与召回率)</span>：衡量信息检索或预测模型准确性和覆盖率的两大核心评估指标。</li>
+                    <li><span class="term">Dimensional Modeling (维度建模)</span>：以业务高管的视角，将数据分为“维度（观察角度，如时间/地点）”和“事实（具体数据，如销量）”进行层次化建模。</li>
+                    <li><span class="term">Data Warehouse (数据仓库)</span>：面向主题的、集成的、用于历史数据存储的系统，专门为决策支持和数据挖掘提供数据基础。</li>
+                    <li><span class="term">OLAP (联机分析处理)</span>：针对多维数据立方体（Data Cube）进行复杂分析的技术，包含切片(Slice)、切块(Dice)、上卷(Roll Up)和下钻(Drill Down)等操作。</li>
+                    <li><span class="term">Machine Learning (机器学习)</span>：人工智能的一个分支，通过让计算机程序从训练数据或反馈中学习规律（分为有监督和无监督学习），常被用于数据挖掘的分类和预测中。</li>
+                </ul>
+            </section>
+
+            <!-- 第三章 -->
+            <section id="ch3" class="chapter-card">
+                <h2>第三章 数据挖掘技术 (Data Mining Techniques)</h2>
+                <h3>1. 统计与概率模型 (Statistical Models)</h3>
+                <ul>
+                    <li><span class="term">Point Estimation (点估计)</span>：利用样本数据来估计总体的参数（在数据挖掘中常用于填补或预测缺失值）。</li>
+                    <li><span class="term">MLE (最大似然估计)</span>：一种参数估计方法，旨在寻找能让当前样本数据出现概率达到最大的模型参数。</li>
+                    <li><span class="term">EM Algorithm (期望最大化算法)</span>：一种包含“期望”和“最大化”两步的迭代算法，专门用于处理带有缺失数据（不完整数据）的参数估计。</li>
+                    <li><span class="term">Bayes Theorem (贝叶斯定理)</span>：利用先验概率和后验概率，根据已知的特征数据来推断某样本属于特定类别的概率。</li>
+                    <li><span class="term">Hypothesis Testing (假设检验)</span>：先提出关于数据的假设（原假设与备择假设），然后用数据去验证它的统计方法。</li>
+                    <li><span class="term">Chi-Squared Statistic (卡方统计量)</span>：一种常见的假设检验指标，通过计算数据的“观测值(O)”与“期望值(E)”之间的差异来判断其显著性。</li>
+                    <li><span class="term">Linear Regression (线性回归)</span>：假设输入与输出变量之间存在线性关系，通过拟合直线来预测未来的连续数值。</li>
+                    <li><span class="term">Correlation (相关系数 r)</span>：衡量两个变量变化趋势相似程度的指标（1 为完全正相关，-1 为完全负相关，0 为不相关）。</li>
+                </ul>
+                <h3>2. 相似度与距离 (Similarity & Distance)</h3>
+                <ul>
+                    <li><span class="term">Similarity Measures (相似度度量)</span>：衡量两个对象（如元组或文档）有多相似的指标，常用方法包括 Jaccard（雅卡尔）、Cosine（余弦相似度）和 Overlap（重叠度）。</li>
+                    <li><span class="term">Distance Measures (距离度量)</span>：与相似度相反，用于衡量两个对象有多不同（不相似），常用方法包括 Euclidean（欧氏距离）和 Manhattan（曼哈顿距离）。</li>
+                </ul>
+                <h3>3. 机器学习核心算法 (Machine Learning Algorithms)</h3>
+                <ul>
+                    <li><span class="term">Decision Tree (决策树)</span>：一种基于“分而治之”策略的分类和预测模型；内部节点代表判断问题，叶子节点代表最终的分类预测结果。</li>
+                    <li><span class="term">Neural Network (神经网络/ANN)</span>：模拟人类大脑神经元结构的图模型，通过调整节点间的“权重(Weights)”来进行学习和模式识别。</li>
+                    <li><span class="term">Activation Function (激活函数)</span>：神经网络节点中的数学函数（如阈值函数、Sigmoid 函数），决定该节点是否被激活及输出的值。</li>
+                    <li><span class="term">Genetic Algorithm (遗传算法/GA)</span>：一种模拟生物进化（优胜劣汰）的启发式搜索和优化算法，通过迭代寻找问题的“最优解”。</li>
+                    <li><span class="term">Crossover & Mutation (交叉与变异)</span>：遗传算法生成新解的两个核心动作：“交叉”指结合两个父代特征产生后代，“变异”指随机改变个体的某个基因。</li>
+                    <li><span class="term">Fitness (适应度)</span>：遗传算法中用于评估个体优劣的标准，适应度越高的个体越容易被保留到下一代。</li>
+                </ul>
+            </section>
+
+            <!-- 第四章 -->
+            <section id="ch4" class="chapter-card">
+                <h2>第四章 分类 (Classification)</h2>
+                <h3>1. 分类问题与评估</h3>
+                <ul>
+                    <li><span class="term">Overfitting (过拟合)</span>：模型过度贴合了训练数据（把噪声也学进去了），导致对未知新数据的预测准确率下降。</li>
+                    <li><span class="term">Confusion Matrix (混淆矩阵)</span>：用于评估分类模型性能的表格，包含 真正例(TP)、假正例(FP)、真负例(TN) 和 假负例(FN)。</li>
+                    <li><span class="term">Precision & Recall (精确率与召回率)</span>：评估指标。精确率指“预测对的占预测总数的比例”，召回率指“预测对的占实际总数的比例”。</li>
+                    <li><span class="term">ROC Curve (ROC 曲线)</span>：一种通过图表（阶梯状曲线）直观展示和衡量分类器预测性能的工具。</li>
+                </ul>
+                <h3>2. 经典分类算法</h3>
+                <ul>
+                    <li><span class="term">Logistic Regression (逻辑回归)</span>：一种基于统计回归的分类法，输出的是样本属于某个类别的概率 (Probability)。</li>
+                    <li><span class="term">Naive Bayes (朴素贝叶斯)</span>：基于贝叶斯定理的分类法，它做了一个“朴素”的假设：即所有的属性特征之间是相互独立的。</li>
+                    <li><span class="term">KNN (K-Nearest Neighbor / K 近邻)</span>：基于距离的分类法，找出离新样本最近的 K 个邻居，按照“少数服从多数”的原则决定新样本类别。</li>
+                    <li><span class="term">Decision Tree Induction (决策树归纳)</span>：通过不断选择属性将数据空间划分为矩形区域的建树过程，核心算法包括 ID3, C4.5 和 CART。</li>
+                    <li><span class="term">Entropy (信息熵)</span>：信息论概念，用于衡量数据的“混乱度”或“不确定性”（熵越小，纯度越高）。</li>
+                    <li><span class="term">Information Gain (信息增益)</span>：ID3 算法选择分裂节点的标准，指划分前后信息熵的减少量（选增益最大的属性）。</li>
+                    <li><span class="term">Gain Ratio (增益率)</span>：C4.5 算法选择分裂节点的标准，解决了 ID3 偏向于选择分支过多属性的缺陷。</li>
+                    <li><span class="term">Backpropagation (反向传播)</span>：神经网络中最常用的有监督学习算法，通过计算输出误差，并将误差“从后向前”传播来调整网络权重。</li>
+                    <li><span class="term">Gradient Descent (梯度下降)</span>：神经网络中用于修改权重的优化技术，旨在沿着误差函数下降最快的方向找到最小误差。</li>
+                    <li><span class="term">Rule-based Classification (基于规则的分类)</span>：直接提取“If-Then（如果-那么）”规则来进行分类（如 1R, PRISM 算法），规则间没有决策树那样的严格层级顺序。</li>
+                </ul>
+            </section>
+
+            <!-- 第五章 -->
+            <section id="ch5" class="chapter-card">
+                <h2>第五章 聚类 (Clustering)</h2>
+                <h3>1. 聚类基础概念</h3>
+                <ul>
+                    <li><span class="term">Clustering (聚类)</span>：无监督学习，在没有先验知识和预定义标签的情况下，将相似的数据对象自动划分为不同的组（簇）。</li>
+                    <li><span class="term">Outlier (异常值/离群点)</span>：与数据集中其他样本显著不同的数据点，对许多传统聚类算法（如 K-Means）的准确性有很大负面影响。</li>
+                    <li><span class="term">Dendrogram (树状图)</span>：一种倒置的树形数据结构，用于直观地展示层次聚类中数据点被合并或分裂的全过程。</li>
+                    <li><span class="term">Centroid vs. Medoid (质心与中心点)</span>：Centroid 是簇内所有点的平均值（不一定是真实存在的数据点）；Medoid 是簇内实际存在的最具代表性的数据点。</li>
+                </ul>
+                <h3>2. 层次聚类</h3>
+                <ul>
+                    <li><span class="term">Agglomerative (凝聚的)</span>：自底向上的层次聚类，开始时每个点自成一簇，然后逐步合并最相似的簇。</li>
+                    <li><span class="term">Divisive (分裂的)</span>：自顶向下的层次聚类，开始时所有点在同一个簇，然后逐步分裂直到每个点自成一簇。</li>
+                    <li><span class="term">Single / Complete / Average Link (单/全/平均连接)</span>：衡量两个簇之间距离的标准，分别指两个簇之间最近两点距离、最远两点距离、和所有点对的平均距离。</li>
+                </ul>
+                <h3>3. 划分聚类与其他高级算法</h3>
+                <ul>
+                    <li><span class="term">K-Means (K 均值算法)</span>：最经典的划分聚类算法，随机选取 k 个初始质心，通过迭代将数据分配到最近的质心直到簇不再变化（对异常值敏感）。</li>
+                    <li><span class="term">PAM / K-Medoids (围绕中心点划分)</span>：K-Means 的改进版，强制使用真实数据点（Medoids）作为簇中心，能更好地处理异常值。</li>
+                    <li><span class="term">DBSCAN (基于密度的聚类)</span>：通过寻找被低密度区域分离的高密度区域来建簇，能够发现任意形状的簇，并自动识别过滤异常值。</li>
+                    <li><span class="term">BIRCH</span>：专为超大规模数据集设计的聚类算法，通过构建内存中的“聚类特征树 (CF Tree)”，只需扫描一次数据库即可完成聚类。</li>
+                    <li><span class="term">CURE</span>：使用多个分散的代表点（而非单一质心）来表示一个簇，能很好地识别非球形结构（如 S 形或环形）的簇。</li>
+                    <li><span class="term">ROCK</span>：专门针对类别型数据 (Categorical data) 设计的聚类算法，基于对象间的“链接数 (Links)”而非传统距离度量来进行聚类。</li>
+                </ul>
+            </section>
+
+            <!-- 第六章 -->
+            <section id="ch6" class="chapter-card">
+                <h2>第六章 关联规则 (Association Rules)</h2>
+                <h3>1. 核心指标与概念</h3>
+                <ul>
+                    <li><span class="term">Association Rule (关联规则)</span>：形如 X⇒Y 的规则，用于发现数据集中频繁一起出现的物品（如“买面包的人常买花生酱”）。</li>
+                    <li><span class="term">Support (支持度)</span>：包含该规则所有物品（X 和 Y）的交易占总交易量的百分比，衡量规则的普遍性。</li>
+                    <li><span class="term">Confidence (置信度/可靠度)</span>：在包含了 X 的交易中，同时也包含 Y 的比例，衡量规则的准确性。</li>
+                    <li><span class="term">Frequent Itemset (频繁项集/大项集)</span>：出现频率（支持度）大于或等于人为设定阈值（minsup）的物品集合。</li>
+                    <li><span class="term">Lift (提升度)</span>：衡量 X 和 Y 之间相关性的指标（=1 表示相互独立，>1 表示正相关，<1 表示负相关）。</li>
+                    <li><span class="term">Conviction (确信度)</span>：衡量规则结果（Y）对条件（X）的依赖程度，值越大表示依赖性越强。</li>
+                </ul>
+                <h3>2. 经典挖掘算法</h3>
+                <ul>
+                    <li><span class="term">Apriori Algorithm (Apriori 算法)</span>：基于“频繁项集的任何子集也必须是频繁的”这一先验性质，通过不断连接和剪枝来生成关联规则的经典算法。</li>
+                    <li><span class="term">Sampling Algorithm (抽样算法)</span>：通过在数据子集中挖掘潜在频繁项集（PL）和负边界 (Negative Border)，以减少数据库扫描次数的算法。</li>
+                    <li><span class="term">Partitioning (划分算法)</span>：将大数据库分成多个小块分别挖掘，保证任何全局频繁项集至少在一个分区中是频繁的，最多只需扫描两次数据库。</li>
+                    <li><span class="term">CDA & DDA (并行算法)</span>：用于并行化处理的算法；CDA（计数分布）只划分数据，DDA（数据分布）同时划分数据和候选项集。</li>
+                    <li><span class="term">Hash Tree (哈希树)</span>：在计算项集频率时，用于高效存储和快速计数的底层数据结构。</li>
+                </ul>
+                <h3>3. 进阶关联规则</h3>
+                <ul>
+                    <li><span class="term">Incremental AR (增量关联规则)</span>：针对动态数据库（不断有新数据加入或旧数据删除）设计的算法，无需重新扫描全库即可更新规则。</li>
+                    <li><span class="term">Multiple-Level AR (多层关联规则)</span>：利用分类学（概念树），在不同抽象层次上寻找规则（如不仅找“牛奶⇒面包”，还找“脱脂牛奶⇒全麦面包”）。</li>
+                    <li><span class="term">Quantitative AR (量化关联规则)</span>：处理连续数值型属性（如年龄、收入）的规则，通常需要先将数值离散化（划分为区间）后再进行挖掘。</li>
+                </ul>
+            </section>
+
+            <!-- 第七章 -->
+            <section id="ch7" class="chapter-card">
+                <h2>第七章 Web 挖掘 (Web Mining)</h2>
+                <h3>1. Web 挖掘的三大分支</h3>
+                <ul>
+                    <li><span class="term">Web Content Mining (Web 内容挖掘)</span>：从网页的实际内容（文本、图像等）和内部结构中提取有用信息的技术（如搜索引擎）。</li>
+                    <li><span class="term">Web Structure Mining (Web 结构挖掘)</span>：通过分析网页之间的“超链接（Links）”网络拓扑图，来评估网页权重和分类的技术。</li>
+                    <li><span class="term">Web Usage Mining (Web 使用挖掘)</span>：通过分析用户的 Web 日志和点击流数据，以发现用户的浏览习惯、访问模式和偏好的技术。</li>
+                </ul>
+                <h3>2. 挖掘核心步骤与概念</h3>
+                <ul>
+                    <li><span class="term">Crawler / Spider (网络爬虫/蜘蛛)</span>：在 Web 超文本结构中自动遍历、下载网页并提取链接，以供搜索引擎构建索引的程序。</li>
+                    <li><span class="term">Focused Crawler (聚焦爬虫)</span>：一种带有主题分类器的智能爬虫，它只会顺着链接去访问与预设目标“高度相关”的网页。</li>
+                    <li><span class="term">Personalization (个性化)</span>：利用挖掘技术（如协同过滤、基于内容的过滤），根据用户的历史行为或相似用户偏好，为其量身定制网页内容或广告。</li>
+                    <li><span class="term">PageRank</span>：Google 使用的核心网页排序算法，它基于一个页面拥有的“反向链接 (Backlinks)”的数量和来源页面的重要性来计算该页面的权重。</li>
+                    <li><span class="term">Hub & Authority (中心页与权威页)</span>：HITS 和 CLEVER 算法中的核心概念；“权威页”是包含高质量目标信息的页面，“中心页”是包含大量指向权威页链接的导航页面。</li>
+                    <li><span class="term">Clickstream Data (点击流数据)</span>：记录用户在网站上每一次鼠标点击和跳转行为的序列数据，是 Web 使用挖掘的数据源。</li>
+                    <li><span class="term">Sessionization (会话识别/会话化)</span>：在日志预处理阶段，将特定用户在一定时间间隔内（如 25 分钟）的连续网页访问记录划分为一个个独立的“会话 (Session)”。</li>
+                    <li><span class="term">Path Completion (路径补全)</span>：由于客户端或浏览器“缓存 (Caching)”的原因导致服务器日志漏记了用户的某些返回动作，需要通过算法推断并补全用户的真实完整访问路径。</li>
+                    <li><span class="term">Trie & Suffix Tree (字典树与后缀树)</span>：Web 使用挖掘中，用于高效记录、存储和检索用户浏览路径模式（序列）的树形数据结构。</li>
+                    <li><span class="term">Episode (事件序列)</span>：用户浏览日志中带有时间顺序约束的页面访问模式（分为串行、并行和一般事件序列）。</li>
+                </ul>
+            </section>
+
+            <!-- 第八章 -->
+            <section id="ch8" class="chapter-card">
+                <h2>第八章 空间数据挖掘 (Spatial Mining)</h2>
+                <h3>1. 空间数据与查询基础</h3>
+                <ul>
+                    <li><span class="term">Spatial Data (空间数据)</span>：同时包含“空间属性（如经纬度、地址）”和“非空间属性（如人口、收入）”的数据。</li>
+                    <li><span class="term">Spatial Queries (空间查询)</span>：基于地理位置关系进行的查询，主要包括区域查询 (Region Query)、最近邻查询 (Nearest Neighbor Query) 和距离扫描 (Distance Scan)。</li>
+                    <li><span class="term">Topological Relationships (拓扑关系)</span>：描述空间对象之间位置关系的底层基元，例如相交 (Intersects)、包含 (Contains)、相邻/接触 (Touches) 等。</li>
+                    <li><span class="term">MBR / Minimum Bounding Rectangle (最小外包矩形)</span>：能将一个不规则空间对象完全包围在内的“最小矩形”，常用于简化空间计算。</li>
+                </ul>
+                <h3>2. 空间数据结构</h3>
+                <ul>
+                    <li><span class="term">Quad Tree (四叉树)</span>：将二维空间不断进行“四等分（切分为四个象限）”的分层树状数据结构。</li>
+                    <li><span class="term">R-Tree (R 树)</span>：将空间划分为多个不断缩小的矩形（这些矩形可以相互重叠）的索引树结构。</li>
+                    <li><span class="term">k-D Tree (K 维树)</span>：二叉搜索树的变体，通过对多维空间中的每一维进行交替划分来索引多属性空间数据。</li>
+                </ul>
+                <h3>3. 空间挖掘核心技术</h3>
+                <ul>
+                    <li><span class="term">Progressive Refinement (渐进求精)</span>：处理海量空间数据的策略，先通过“过滤步（用 MBR 等进行粗略近似）”缩小搜索空间，再通过“求精步”进行精确的几何计算。</li>
+                    <li><span class="term">Spatial Association Rule (空间关联规则)</span>：条件或结果中包含空间谓词（如“如果住在湖边，则...”）的关联规则。</li>
+                    <li><span class="term">STING (基于网格的聚类)</span>：将空间区域划分为多层矩形网格单元，并在网格中存储统计摘要信息的空间聚类算法。</li>
+                    <li><span class="term">Voronoi Diagram (沃罗诺伊图/泰森多边形)</span>：一种根据距离最近原则将空间划分为多个多边形区域的技术，在空间聚类中常用于减少搜索计算量。</li>
+                    <li><span class="term">DBCLASD</span>：DBSCAN 算法的扩展，一种假设簇内数据服从“均匀分布 (uniformly distributed)”的大型空间数据库聚类算法。</li>
+                    <li><span class="term">CRH Algorithm (CRH 算法)</span>：使用外接圆 (Circle)、等轴矩形 (Rectangle) 或凸包 (Hull) 三种几何形状来测量聚类簇与空间特征之间“聚合邻近度 (Aggregate Proximity)”的算法。</li>
+                </ul>
+            </section>
+
+            <!-- 第九章 -->
+            <section id="ch9" class="chapter-card">
+                <h2>第九章 时序数据挖掘 (Temporal Mining)</h2>
+                <h3>1. 时态数据与模型</h3>
+                <ul>
+                    <li><span class="term">Temporal Database (时态数据库)</span>：支持记录数据随时间变化（包含事务时间和有效时间）的数据库，而不仅仅是保存当前状态的快照 (Snapshot)。</li>
+                    <li><span class="term">Markov Model (马尔可夫模型/MM)</span>：一种状态转移的概率模型，其核心假设是“当前状态的转移概率仅取决于前一个状态，与更早的历史无关”。</li>
+                    <li><span class="term">HMM (隐马尔可夫模型)</span>：内部状态不可见（隐藏）的马尔可夫模型，只能通过外部观察到的输出序列来推断底层的状态序列（常用于语音和自然语言处理）。</li>
+                    <li><span class="term">RNN (循环神经网络)</span>：一种神经元之间带有反馈连接（反向链接）的神经网络，使其具有“记忆”能力，专门用于处理和预测时序数据。</li>
+                </ul>
+                <h3>2. 时间序列分析</h3>
+                <ul>
+                    <li><span class="term">Time Series (时间序列)</span>：按时间顺序排列的一组属性值，分析目的通常是为了发现数据中的趋势(Trends)、周期(Cycles)或季节性(Seasonal)规律。</li>
+                    <li><span class="term">Smoothing (平滑)</span>：通过计算滑动平均值等方法，消除时间序列数据中的短期随机波动或噪声，以凸显长期趋势的技术。</li>
+                    <li><span class="term">Lag (滞后)</span>：在自相关分析中，用于衡量同一个时间序列中两个不同时间点（相关项）之间的时间差。</li>
+                    <li><span class="term">ARIMA</span>：自回归积分滑动平均模型，一种常用于时间序列未来值预测的经典统计学模型。</li>
+                </ul>
+                <h3>3. 序列与模式挖掘</h3>
+                <ul>
+                    <li><span class="term">Edit Distance / Transformations (编辑距离/字符串转换)</span>：通过计算将一个序列变成另一个序列所需的最少操作步数（匹配、删除、插入），来衡量两个序列的距离/相似度。</li>
+                    <li><span class="term">SPADE Algorithm</span>：一种高效的序列模式发现算法，通过将搜索空间划分为“等价类”并利用 ID-List（客户和事务 ID 列表）自顶向下地搜索频繁序列。</li>
+                    <li><span class="term">Sliding Window (滑动窗口)</span>：在挖掘跨事务关联规则时，用于限定查找相关项集的最大时间跨度或事务数量范围。</li>
+                    <li><span class="term">Episode Rules (事件序列规则)</span>：应用于带有部分时间顺序约束（如严格串行或并行）的事件序列的关联规则。</li>
+                    <li><span class="term">Calendric Association Rules (日历关联规则)</span>：按照预定义的时间区间（如特定日期、月份或节假日）对事务进行分组后挖掘出的关联规则。</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>《《数据挖掘（双语）》课程高频词释义汇总 </p>
+    </footer>
+
+</body>
+</html>
